@@ -285,6 +285,8 @@ my $src_files = join(' ', glob 'src/*.c');
 my $LDDLFLAGS = _merge_linker_flags( $Config{lddlflags}, @LIBPATH );
 my $LDFLAGS   = _merge_linker_flags( $Config{ldflags},   @LIBPATH );
 
+push @LIBS, '-lm' unless $^O =~ /Win32/i;
+
 WriteMakefile(
     NAME              => 'Image::Scale',
     VERSION_FROM      => 'lib/Image/Scale.pm',
